@@ -11,7 +11,7 @@ from datetime import datetime,timedelta,timezone
 hashed_password = PasswordHash.recommended()
 
 def varify_password(plain_password:str,hash:str):
-    hashed_password.verify(plain_password,hash)
+     return hashed_password.verify(plain_password,hash)
     
 def hashing_password(password):
     return hashed_password.hash(password)
