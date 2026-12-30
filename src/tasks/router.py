@@ -7,11 +7,10 @@ from typing import List
 from src.user.model import Usermodel
 from src.utils.helpers import is_auth
 
-
 task_routes = APIRouter(prefix="/tasks")
 
 @task_routes.post("/create",response_model=Responseschema,status_code=status.HTTP_201_CREATED)
-def create_task(body:Taskschema, db:session = Depends(get_db),user:Usermodel = Depends(is_auth) ):
+def create_task(body:Taskschema, db:session = Depends(get_db),user:Usermodel = Depends(is_auth)):
     return controller.create_task(body,db,user)
 
 @task_routes.get("/all_tasks",response_model=List[Responseschema],status_code=status.HTTP_200_OK)

@@ -8,5 +8,5 @@ class Taskmodel(Base):
     title = Column(String)
     discription = Column(String)
     is_completed = Column(Boolean,default=False)
-    User_id = Column(Integer,ForeignKey("user_table.id"))
+    user_id = Column(Integer,ForeignKey("user_table.id",ondelete="CASCADE"))
     

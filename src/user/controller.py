@@ -26,8 +26,7 @@ def register_user(body:Userschema,db:session):
     if check_email:
         raise HTTPException(409,detail="email already exists")
     
-    new_user = Usermodel(id = body.id,
-                         name = body.name,
+    new_user = Usermodel(name = body.name,
                              username = body.username,
                              email = body.email,
                              hash_password = hash_password)
@@ -47,7 +46,7 @@ def login_user(body:Loginschema,db:session):
     if not hashed_password.verify(body.password,user.hash_password):
         raise HTTPException(401,detail="wrong password")
     
-    exp_time = datetime.now(timezone.utc) + timedelta(minutes=60)
+    exp_time = datetime.now(timezone.utc) + timedelta(minutes= setttings.ACCESS_TOKEN_EXPIRE_MINUTS)
     
     
     token = jwt.encode({"username":user.username,"exp":exp_time},setttings.SECRET_KEY,setttings.ALGORITHM)

@@ -6,7 +6,9 @@ class Taskschema(BaseModel):
     is_completed:bool
     
 class Responseschema(BaseModel):
+    id:int
     title:str
+    discription:str
     is_completed:bool
     
     

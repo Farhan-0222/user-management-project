@@ -3,7 +3,7 @@ from src.user.model import Usermodel
 from src.utils.settings import setttings
 from sqlalchemy.orm import session
 import jwt 
-from jwt import InvalidTokenError
+from jwt.exceptions import InvalidTokenError
 from src.utils.db import get_db
 
 
@@ -13,7 +13,7 @@ def is_auth(request:Request,db:session = Depends(get_db)):
         data = request.headers
         token = data.get("authorization")
         if not token:
-            raise HTTPException(401,detail="token error")
+            raise HTTPException(401,detail="invalid token")
         
         token = token.split(" ")[-1]
         
