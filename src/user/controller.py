@@ -4,7 +4,7 @@ from fastapi import HTTPException,Request
 from pwdlib import PasswordHash
 from src.user.model import Usermodel 
 import jwt
-from jwt.exceptions import InvalidTokenError,DecodeError
+from jwt.exceptions import InvalidTokenError
 from src.utils.settings import setttings
 from datetime import datetime,timedelta,timezone
 
@@ -70,5 +70,8 @@ def is_auth(request:Request,db:session):
     except InvalidTokenError :
         raise  HTTPException(401,detail="invalid token")
     
-    
-    
+def greet_user(name:str,db:session):
+    user = db.query(Usermodel).filter(Usermodel.name == name).first()
+    if not user:
+        return {"greet":"hello, welcome to our community please register yourself"}
+    return {"greet":f"hello,{name} please go to the login page"}

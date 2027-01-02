@@ -29,3 +29,7 @@ def update_task(task_id:int,body:Taskschema, db:session = Depends(get_db),user:U
 def delete_task(task_id:int, db:session = Depends(get_db),user:Usermodel = Depends(is_auth)):
     return controller.delete_task(task_id,db,user)
 
+@task_routes.get("/is_completed",status_code=status.HTTP_200_OK)
+def task_status(status:bool, db:session = Depends(get_db),user:Usermodel = Depends(is_auth)):
+    return controller.task_status(status,db,user)
+

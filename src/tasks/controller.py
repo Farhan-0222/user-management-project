@@ -57,3 +57,19 @@ def delete_task(task_id:int,db:session,user:Usermodel):
     db.commit()
     return 
 
+
+def task_status(status:bool,db:session,user:Usermodel):
+    raw_data = db.query(Taskmodel).filter(Taskmodel.user_id == user.id).all()
+    data = [task for task in raw_data if task.is_completed==status ]
+    if status == True:
+        if not data :
+                return {"msg":"no completed tasks "}
+        return data 
+    if status == False:
+            if not data :
+                    return {"msg":"all tasks are completed tasks "}
+            return data     
+    
+    
+    
+

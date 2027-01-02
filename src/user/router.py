@@ -20,5 +20,11 @@ def login_user(body:Loginschema,db:session = Depends(get_db) ):
 def is_auth(request:Request,db:session = Depends(get_db) ):
     return controller.is_auth(request,db)
 
+@user_routes.get("/greet",status_code=status.HTTP_200_OK)
+def is_auth(name:str ,db:session = Depends(get_db) ):
+    if not name :
+            return {"greet":"hello, welcome to our community"}
+    return controller.greet_user(name,db)
+
 
     
